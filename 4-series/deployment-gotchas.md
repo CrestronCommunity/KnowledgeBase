@@ -16,7 +16,7 @@ Error: Unable to find entry point for Simpl Sharp Pro program.
 self-contained .NET 8 executable. It has no `CrestronControlSystem` entry point, so the
 Crestron runtime rejects it.
 
-**Fix:** Use `dotnet build -c Release`. The `Crestron.SimplSharpPro.SDK.Program` NuGet
+**Fix:** Use `dotnet build -c Release`. The `Crestron.SimplSharp.SDK.Program` NuGet
 package includes MSBuild targets that package the output into a `.cpz` automatically,
 placed in `bin/Release/net8.0/<ProjectName>.cpz`. Use that file directly — do not manually
 zip the publish output.
