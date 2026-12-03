@@ -1,10 +1,10 @@
 # Crestron Programming – Lessons Learnt from #modern-tools
 
-Nov 6, 2026 · @Rod Driscoll
+Dec 3, 2026
 
 ## About this document
 
-These are the practical lessons distilled from the CrestronProfessionals Discord **#modern-tools** channel, covering its full history from April 2020 to November 2026 (about 2,800 messages). The channel is where Crestron programmers discuss tooling around the job: Git, IDEs, build chains, CI, terminals, debuggers, remote access and, more recently, AI assistants.
+These are the practical lessons distilled from the CrestronProfessionals Discord **#modern-tools** channel, covering its full history from April 2020 to 27 November 2026 (about 2,870 messages). The channel is where Crestron programmers discuss tooling around the job: Git, IDEs, build chains, CI, terminals, debuggers, remote access and, more recently, AI assistants.
 
 Lessons are written as advice, not attributed quotes. Where the community disagreed, both positions are given. Version-specific details (Rider settings, Crestron NuGet behaviour, .NET support) reflect the date they were discussed and should be re-checked against current tooling.
 
@@ -219,6 +219,8 @@ Crestron's console is not a normal Linux shell, so standard terminals need a few
 
 - **XPanels hosted on Fusion (IIS):** enable directory browsing on the site and add a MIME type for `.c3p` (not `.cp3`), then point users at `core3xpanel.html`.
 - **Loading a `.ch5z`:** `CSProjectLoad -T:MobileApp -U:CH5 -P:<file>.ch5z` works for Crestron One, but `-T:WebXPanel` reported "no WebXPanel found". Omitting `-T` loads it as both mobile app and web XPanel.
+- **CrComLib without the CH5 components.** CrComLib is a bridge to the panel's underlying connection and drives joins much like a VT Pro panel, which is enough for most UIs. Several people avoid the CH5 web components; one complaint was that they were built in a non-modern way with a badly set up `package.json`. PepperDash's [`@pepperdash/ch5-crcomlib-lite`](https://www.npmjs.com/package/@pepperdash/ch5-crcomlib-lite) ships all the joins, correctly packaged, with none of the components. A Svelte UI on CrComLib builds to kilobytes rather than megabytes.
+- **Video and background are the components people still need.** In Nov 2026 PepperDash added a React component to its core library that combines the two, and floated framework-native (React, Angular, Svelte) rewrites of the CH5 components on top of CrComLib Lite.
 - **HTML5 build tooling ages fast.** Example projects built on old webpack only work on matching Node versions; record the required Node version in the README. Vite is the current direction, but check the oldest panel you support can run its output.
 
 ### Device quirks
@@ -231,9 +233,11 @@ Crestron's console is not a normal Linux shell, so standard terminals need a few
 AI assistants earn their keep on noisy analysis and first drafts, not on finished Crestron code.
 
 - **Good uses reported:** analysing a batch of Mono thread dumps against framework source and pinpointing the faulty patterns; turning a confusing third-party API document into a draft SIMPL+ module as a starting point; updating XML doc comments across a large C# library; generating a full demo web UI quickly.
+- **Tailored client UIs.** Given the client's website, Claude found the brand guidelines and colour scheme and produced a styled one-page HTML UI (Svelte with CrComLib, no CH5 components) that worked against a SIMPL program first time. That is useful for winning a bid. Check the generated colours for WCAG contrast (button against background was borderline in the example), and ask for CSS variables so colours are easy to change.
 - **Verify everything.** AI-looked-up APIs are sometimes wrong, and generated device modules may not work as written, especially when the vendor's own API is unreliable.
+- **Watch for duplicated code.** If one page already controls room volume and you then ask for a sidebar that controls the same volume, the assistant often regenerates the logic instead of reusing it. Read what it wrote and refactor: "trust, but supervise". Unchecked output soon becomes technical debt. That matters less for a one-off single page than for a template UI you will reuse.
 - **Give the agent proper references.** An MCP tool that lets a coding agent navigate the SIMPL# Pro (SSP) help file helps with inheritance and events that the documentation explains poorly.
-- **Persist what you learn.** Discord is good for real-time help but poor as a reference; pins become a dump and threads are hidden. Write lessons into the community knowledge base ([github.com/CrestronCommunity/KnowledgeBase](https://github.com/CrestronCommunity/KnowledgeBase)) or your own internal wiki.
+- **Persist what you learn.** Discord is good for real-time help but poor as a reference; pins become a dump and threads are hidden. Write lessons into the community knowledge base ([github.com/CrestronCommunity/KnowledgeBase](https://github.com/CrestronCommunity/KnowledgeBase), published as a GitBook at [crestron-community-knowledgebase.gitbook.io](https://crestron-community-knowledgebase.gitbook.io/crestron-community-kb)) or your own internal wiki. To avoid merge conflicts for the moderators, put related changes in one pull request rather than several.
 - **Share how you work.** The community repeatedly noted that secrecy and embarrassment slow everyone down. Asking "basic" questions in public is how most people here learned.
 
 ## Quick-reference checklist

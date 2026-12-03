@@ -1,12 +1,12 @@
 # Crestron HTML5 / CH5 — Lessons Learnt
 
-Nov 5, 2026 · @Rod Driscoll
+Dec 3, 2026
 
 ## About this doc
 
 Most CH5 pain comes from three things: projects load from `file://` on panels, panel Chromium is old and quirky, and WebXPanel needs the processor's certificate trusted. Get those right first.
 
-This is distilled from about 1,700 messages in the CrestronProfessionals Discord channel #html-5-css-js between 30 Oct 2025 and 23 Oct 2026. It covers custom HTML5 UIs (React, Vue, Svelte, Angular, vanilla) more than Construct. Treat firmware and app-version specifics as true at the time they were posted and re-check them on site.
+This is distilled from about 1,700 messages in the CrestronProfessionals Discord channel #html-5-css-js between 30 Oct 2025 and 23 Nov 2026. It covers custom HTML5 UIs (React, Vue, Svelte, Angular, vanilla) more than Construct. Treat firmware and app-version specifics as true at the time they were posted and re-check them on site.
 
 ## Architecture and approach
 
@@ -15,7 +15,7 @@ The experienced developers in the channel keep Crestron's libraries thin and own
 - **Use CrComLib for the minimum.** Several people use it only for reserved joins, panel detection (`isCrestronTouchscreen()`, `isIos()`) and the online state, then run everything else over their own WebSocket or SignalR. A common line was that CrComLib is bloat and raw bridge calls are enough.
 - **Avoid Crestron's CH5 components where you can.** Using them ties you to Crestron's changes and bugs. The exception is video on panels (see Video).
 - **Consider PepperDash's `@pepperdash/ch5-crcomlib-lite`.** It is a fork with the components removed and the imports fixed. Users reported it working without issues across several projects.
-- **Contracts are effectively a dead end.** The Contract Editor produces invalid or empty JSON at times, and Crestron indicated in July 2026 it will not be developed further. Most people use join numbers or names, or their own protocol.
+- **Contracts are effectively a dead end.** The Contract Editor produces invalid or empty JSON at times, and Crestron indicated in July 2026 it will not be developed further. Most people use join numbers or names, or their own protocol. A community npm package, [`crestron-chd-contract`](https://www.npmjs.com/package/crestron-chd-contract), was offered in Nov 2026 as an alternative: it generates a CHD file you import into SIMPL Windows, so the UI publishes and subscribes through named attributes. Nobody reported trying it yet.
 - **Publish and subscribe on the same join echoes back.** In a browser, publishing a join immediately updates its own subscription, as if input and output were wired together in SIMPL. Put feedback on a separate join.
 - **The iframe wrapper pattern solves a lot.** A small ch5z holds CrComLib and loads the real app in an iframe served by the processor. The app then runs as a normal web page, not from a file. PepperDash's open-source wrapper app does this and adds a digital join to force an iframe reload.
 - **Bundle the UI with the program.** Options discussed: embed the built UI in the .clz/.dll and serve it from your own web server, or add UI files to the .cpz and move them into place at startup. Either removes the "commissioner put files in the wrong folder" failure.
@@ -79,6 +79,7 @@ Certificates are the biggest recurring pain, and there is still no good answer f
 - With `userpageauth` on, anything in the html folder needs a login. Turning it off does not stop `/cws/websockettoken` redirecting to `userlogin.html` when there is no session cookie.
 - Running from `npm run dev` or another host needs a token: generate one on the processor (`websockettoken generate`) and pass it in.
 - **Query parameters are case-sensitive:** `ipId` and `authToken`, not `pId` or `authtoken`. WebXPanel does not read them for you; parse `location.search` and feed the values in.
+- **Nothing on port 49200? Check whether the processor uses DHCP.** Two people saw the WebSocket port never come up on a processor set to automatic IP, with no error logged. Giving it a static address fixed it immediately; the other person never solved it and switched to a different processor.
 - One processor's secure WebSocket server stayed down until `webinit` passed and the log showed "Secure WebSocket server Successfully Created". Check `err plogcurrent`.
 - `Csig` names in code use a lowercase `s` in `Csig.` (e.g. `Csig.Open_App`); `CSig` silently fails.
 
@@ -200,7 +201,7 @@ You can't open DevTools on a panel, so build a console into your workflow before
 
 **Before a WebXPanel goes live**
 
-- [ ] `allowsharedsession`, `ssl`, `webinit`, secure WebSocket server running
+- [ ] `allowsharedsession`, `ssl`, `webinit`, secure WebSocket server running (processor on a static IP)
 - [ ] Decision on `userpageauth` and how users get the token
 - [ ] `ipId` / `authToken` parsed from the URL
 - [ ] Certificate plan agreed with IT (self-signed acceptance, private CA or wildcard)
@@ -222,4 +223,4 @@ You can't open DevTools on a panel, so build a console into your workflow before
 - [CertManager scripts](https://github.com/ProfessorAire/CertManager)
 - [Vite `build.cssTarget`](https://vite.dev/config/build-options#build-csstarget)
 
-Source: CrestronProfessionals Discord, #html-5-css-js, messages from 30 Oct 2025 to 23 Oct 2026. The links above were shared in that channel and haven't been checked separately.
+Source: CrestronProfessionals Discord, #html-5-css-js, messages from 30 Oct 2025 to 23 Nov 2026. The links above were shared in that channel and haven't been checked separately.

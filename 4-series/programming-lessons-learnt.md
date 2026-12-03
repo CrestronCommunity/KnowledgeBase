@@ -1,10 +1,10 @@
 # Crestron 4-Series Programming – Lessons Learnt
 
-Nov 5, 2026 · @Rod Driscoll
+Dec 3, 2026
 
 The biggest lessons from a year of 4-series discussion: prefer non-router processors (CP4/RMC4 over CP4N), never rely on multicast crossing the processor's NAT, use EISC (Packed) for inter-slot comms, and treat every firmware update as a potential breaking change to security and console behaviour.
 
-These notes are distilled from roughly 465 messages in the CrestronProfessionals Discord channel [#4-series-processors](https://discord.com/channels/314425881994985472/729826089282830407), covering September 2025 to October 2026. They are field reports from integrators and programmers, not Crestron documentation, so verify against current firmware before relying on them.
+These notes are distilled from roughly 465 messages in the CrestronProfessionals Discord channel [#4-series-processors](https://discord.com/channels/314425881994985472/729826089282830407), covering September 2025 to October 2026 (no newer messages as of 3 Dec 2026). They are field reports from integrators and programmers, not Crestron documentation, so verify against current firmware before relying on them.
 
 ## Hardware selection and CP4N router reliability
 
@@ -53,7 +53,7 @@ Authentication is enforced by default on 4-series, and recent firmware has remov
 - **`certificate add websocket`** does not cover port 49200; update that cert with `ssl ca`.
 - **Serving static HTML:** set `userpageauth off` to serve files from `\html` without login or HTTPS. Auth still applies once the page talks to a program over CIP/SCIP. Use the full filename in the URL (e.g. `/index.html`); a meta-refresh page there can redirect users elsewhere.
 - **`userpageauth` does not affect CWS token routes** such as `/cws/websocket/getWebSocketToken`.
-- **`cwsbasicauth` did not challenge programmatically added CWS routes** in one test; browsers caching basic-auth credentials can also mislead testing. Plan your own auth for custom CWS endpoints.
+- **`cwsbasicauth` alone does not protect programmatically added CWS routes.** Either set `AuthenticateAllRoutes` to true or turn on authentication for each route ([1](https://help.crestron.com/SimplSharp/html/1f178c1a-79f4-a596-eeb3-3ef8823743aa.htm), [2](https://help.crestron.com/SimplSharp/html/b5c1fcd8-903b-521c-d1b5-38f596781046.htm)). Browsers cache basic-auth credentials, which can also mislead testing.
 - **CP4N: CWS is the only way to serve HTTP to LAN clients from an SSP program.** On CP4N, the LAN NIC lives in the firmware's network namespace and is invisible to the .NET process — `System.Net` listeners (Kestrel, HttpListener) only bind `172.22.x.x`. CWS (`HttpCwsServer`) routes through the firmware's port-80 web server on the LAN NIC, so it reaches LAN clients. See the SIMPL# Pro doc "Web hosting: CWS vs ASP.NET Core" section for CWS streaming limits and long-polling patterns.
 - **SSH after firmware upgrades:** a newer OpenSSH with FIPS mode on changed the default key exchange and broke a legacy console app. Use `ssh -vv user@host` to see the offered algorithms.
 - **RADIUS logins:** domain users authenticated fine over SSH but the web UI looped on 301 redirects (open TrueBlue case at the time).
@@ -139,4 +139,4 @@ Most "bricked" processors are recoverable from the console or by cloning the SD 
 
 ## Sources
 
-- CrestronProfessionals Discord, [#4-series-processors](https://discord.com/channels/314425881994985472/729826089282830407), messages from 12 Sep 2025 to 12 Oct 2026.
+- CrestronProfessionals Discord, [#4-series-processors](https://discord.com/channels/314425881994985472/729826089282830407), messages from 12 Sep 2025 to 13 Oct 2026.

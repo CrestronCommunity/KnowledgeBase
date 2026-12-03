@@ -2,6 +2,10 @@
 
 * [Crestron Community Wiki](README.md)
 
+## General Programming
+
+* [Lessons Learnt](general-programming/lessons-learnt.md)
+
 ## Virtual Control
 
 * [Setup & Configuration](virtual-control/setup-and-configuration.md)
@@ -25,6 +29,7 @@
 ## Toolbox/SSH/Text Console
  
 * [Tips & Tricks](text-console/tips-and-tricks.md)
+* [TSW Screenshot via SSH](text-console/screenshot.md)
 
 ## Links
 
