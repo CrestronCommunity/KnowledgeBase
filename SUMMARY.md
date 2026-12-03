@@ -29,6 +29,7 @@
 ## Toolbox/SSH/Text Console
  
 * [Tips & Tricks](text-console/tips-and-tricks.md)
+* [TSW Screenshot via SSH](text-console/screenshot.md)
 
 ## Links
 
