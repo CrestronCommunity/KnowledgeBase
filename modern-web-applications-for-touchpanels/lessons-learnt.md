@@ -1,6 +1,6 @@
 # Crestron HTML5 / CH5 — Lessons Learnt
 
-Nov 5, 2026 · @Rod Driscoll
+Nov 5, 2026
 
 ## About this doc
 

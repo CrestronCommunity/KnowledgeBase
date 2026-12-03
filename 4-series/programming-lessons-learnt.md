@@ -1,6 +1,6 @@
 # Crestron 4-Series Programming – Lessons Learnt
 
-Nov 5, 2026 · @Rod Driscoll
+Nov 5, 2026
 
 The biggest lessons from a year of 4-series discussion: prefer non-router processors (CP4/RMC4 over CP4N), never rely on multicast crossing the processor's NAT, use EISC (Packed) for inter-slot comms, and treat every firmware update as a potential breaking change to security and console behaviour.
 

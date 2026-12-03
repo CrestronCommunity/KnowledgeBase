@@ -1,6 +1,6 @@
 # Crestron SIMPL# Pro on .NET 6/8 — Lessons Learnt
 
-Nov 5, 2026 · @Rod Driscoll
+Nov 5, 2026
 
 ## About this document
 

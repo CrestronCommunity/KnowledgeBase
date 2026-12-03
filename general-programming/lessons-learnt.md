@@ -1,6 +1,6 @@
 # General Programming – Lessons Learnt
 
-Dec 3, 2026 · @Rod Driscoll
+Dec 3, 2026
 
 The biggest lessons from a year of general programming discussion: keep SIMPL join numbers compact (memory is allocated up to the highest join you declare), use regular EISCs rather than Server/Client between slots on the same processor, prove serial wiring with a loopback before blaming the device or the code, and lean on console and PowerShell for bulk jobs that Toolbox and the NVX tools don't cover.
 

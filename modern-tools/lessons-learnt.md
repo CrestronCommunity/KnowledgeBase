@@ -1,6 +1,6 @@
 # Crestron Programming – Lessons Learnt from #modern-tools
 
-Nov 6, 2026 · @Rod Driscoll
+Nov 6, 2026
 
 ## About this document
 
