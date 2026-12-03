@@ -1,12 +1,12 @@
 # Crestron SIMPL# Pro on .NET 6/8 — Lessons Learnt
 
-Nov 5, 2026
+Dec 3, 2026
 
 ## About this document
 
 The short version: use .NET 8 for new SIMPL# Pro (SSP) programs, keep .NET Framework 4.7.2 for anything SIMPL+ has to load, and prefer standard .NET classes over Crestron's wrappers wherever the control subnet doesn't force your hand.
 
-This is a distillation of the #simplsharp-net6-net8 channel on the CrestronProfessionals Discord, from its creation on 29 Feb 2024 to 23 Oct 2026 (about 3,000 messages). It covers what practitioners actually hit in the field, not Crestron's official position.
+This is a distillation of the #simplsharp-net6-net8 channel on the CrestronProfessionals Discord, from its creation on 29 Feb 2024 to 9 Nov 2026 (about 3,000 messages). It covers what practitioners actually hit in the field, not Crestron's official position.
 
 - Contributors quoted most often: Troy Garner (TBD Enterprises), Andrew Welker (PepperDash), Niklas Westman (JaDeVa), Jeff McAleer (AVI-SPL), Scott Pidzarko (ClearAlan), Simon Tuffley (River Controls), and Crestron staff Yuri Staal and James Battaglia.
 - Firmware behaviour changes often. Where a lesson is tied to a firmware version, the version is given; re-test on your current build.

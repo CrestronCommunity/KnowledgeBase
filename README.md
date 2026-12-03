@@ -25,9 +25,9 @@ The following documents are distilled from CrestronProfessionals Discord channel
 1. Note the date range in the opening paragraph of the target document (e.g. "covering September 2025 to October 2026") — that is the cutoff for messages already included.
 2. Open the Discord channel from the table and export messages posted **after** that cutoff. [DiscordChatExporter](https://github.com/Tyrrrz/DiscordChatExporter) works well; plain text or JSON format both work.
 3. Prompt Claude with the exported messages and the existing document:
-   > "Distil new lessons from these Discord messages and merge them into the existing document. Add new sections or bullet points where warranted. Update the message count and date range in the opening paragraph."
+   > "Distil new lessons from these Discord messages and merge them into the existing document. Add new sections or bullet points where warranted. Update the message count and date range in the opening paragraph. Create an additional changelog document with just the updates."
 4. Review the diff — keep entries grounded in the messages, not inferred from general knowledge.
-5. Commit the updated file.
+5. Commit the updated files.
 
 ### Scanning a new channel
 
@@ -38,7 +38,7 @@ The following documents are distilled from CrestronProfessionals Discord channel
    **VS Code / other:** export the full message history with [DiscordChatExporter](https://github.com/Tyrrrz/DiscordChatExporter), then provide the exported content to Claude.
 3. Create a destination file following the pattern of [4-series/programming-lessons-learnt.md](4-series/programming-lessons-learnt.md):
    - Title: `# [Topic] – Lessons Learnt`
-   - Byline: date and author
+   - Byline: date
    - Opening paragraph: message count, channel link, date range, and the standard disclaimer that these are field reports, not official documentation.
    - Thematic `##` sections with bullet points.
 4. Prompt Claude with the exported messages:
