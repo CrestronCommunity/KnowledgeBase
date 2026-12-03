@@ -11,7 +11,7 @@ One new message (13 Oct 2026); none since.
 
 ## [General Programming](../general-programming/lessons-learnt.md) — #general-programming-channel
 
-No messages after 5 Nov 2026. No changes.
+- **Created** [general-programming/lessons-learnt.md](../general-programming/lessons-learnt.md) — new document summarising the biggest lessons from the #general-programming-channel discussions.
 
 ## [Modern Tools](../modern-tools/lessons-learnt.md) — #modern-tools
 
